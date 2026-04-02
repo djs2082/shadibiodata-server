@@ -1,0 +1,32 @@
+# Copy this to terraform.tfvars and fill in your values.
+# Never commit terraform.tfvars to git — it contains secrets.
+
+# Which gateway(s) to deploy: "all" | "phonepe" | "razorpay"
+# Can also be passed at apply time: terraform apply -var="gateway=razorpay"
+gateway = "all"
+
+aws_region   = "ap-south-1"
+node_env     = "production"
+frontend_url = "https://shadibiodata.com"
+redirect_url = "https://shadibiodata.com/payment-status"
+
+dynamo_table_name = "ShadiBiodataPayments"
+
+phonepe_lambda_zip  = "../dist/phonepe-lambda.zip"
+razorpay_lambda_zip = "../dist/razorpay-lambda.zip"
+
+# PhonePe credentials (from PhonePe Business Dashboard)
+phonepe_client_id      = "your-phonepe-client-id"
+phonepe_client_secret  = "your-phonepe-client-secret"
+phonepe_client_version = "1"
+phonepe_api_base       = "https://api-preprod.phonepe.com/apis/pg-sandbox"   # change for production
+
+# Razorpay credentials (from Razorpay Dashboard → Settings → API Keys)
+razorpay_key_id         = "rzp_test_xxxxxxxxxxxx"
+razorpay_key_secret     = "your-razorpay-key-secret"
+razorpay_webhook_secret = "your-razorpay-webhook-secret"
+
+tags = {
+  Environment = "production"
+  Team        = "shadi-biodata"
+}

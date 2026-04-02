@@ -1,0 +1,31 @@
+{
+  "name": "shadi-biodata-server",
+  "version": "2.0.0",
+  "description": "Multi-gateway payment backend — PhonePe + Razorpay, shared DynamoDB, AWS Lambda",
+  "type": "module",
+  "scripts": {
+    "dev:phonepe": "GATEWAY=phonepe  node --env-file=lambdas/phonepe/.env.local  scripts/local-runner.mjs",
+    "dev:razorpay": "GATEWAY=razorpay node --env-file=lambdas/razorpay/.env.local scripts/local-runner.mjs",
+    "build": "node scripts/build.mjs",
+    "build:phonepe": "node scripts/build.mjs phonepe",
+    "build:razorpay": "node scripts/build.mjs razorpay",
+    "dynamo:start": "docker run -d --name dynamo-local -p 8000:8000 amazon/dynamodb-local",
+    "dynamo:stop": "docker stop dynamo-local && docker rm dynamo-local",
+    "dynamo:setup": "node setup-local-dynamo.mjs",
+    "dynamo:gui": "AWS_ACCESS_KEY_ID=local AWS_SECRET_ACCESS_KEY=local AWS_REGION=local DYNAMO_ENDPOINT=http://localhost:8000 dynamodb-admin",
+    "dynamo:gui:aws": "AWS_ACCESS_KEY_ID=$(aws configure get aws_access_key_id) AWS_SECRET_ACCESS_KEY=$(aws configure get aws_secret_access_key) AWS_REGION=us-east-1 dynamodb-admin",
+    "deploy:shared": "cd terraform && terraform apply",
+    "deploy:phonepe": "cd lambdas/phonepe && terraform apply",
+    "deploy:razorpay": "cd lambdas/razorpay && terraform apply",
+    "deploy:recommendation": "cd lambdas/recommendation && terraform apply",
+    "deploy:all": "npm run deploy:shared && npm run deploy:phonepe && npm run deploy:razorpay && npm run deploy:recommendation"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.0.0",
+    "@aws-sdk/lib-dynamodb": "^3.0.0",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.21.5"
+  }
+}
